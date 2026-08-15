@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>英雄訓練追蹤器</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow" id="todayLabel"></p><h1>英雄訓練追蹤器</h1></div>
+    <button class="icon-btn" id="installBtn" hidden aria-label="安裝 App">＋</button>
+  </header>
+  <main id="app">
+    <section class="view active" data-view="today">
+      <article class="hero-card">
+        <div class="phase-icon" id="phaseIcon">🛡️</div>
+        <div><span class="pill" id="monthPill">第 1 月</span><h2 id="phaseName">美國隊長基礎期</h2><p id="phaseGoal"></p></div>
+        <div class="progress"><i id="yearProgress"></i></div><small id="progressText"></small>
+      </article>
+      <div class="section-title"><h2>今日任務</h2><button class="text-btn" id="completeAll">全部完成</button></div>
+      <div id="todayTasks" class="task-list"></div>
+      <article class="card mountain-mini" id="mountainCard"></article>
+    </section>
+    <section class="view" data-view="plan"><div class="section-title"><h2>12 個月訓練</h2></div><div id="phaseTabs" class="chips"></div><div id="planList"></div></section>
+    <section class="view" data-view="log">
+      <div class="section-title"><h2>訓練紀錄</h2><button class="primary small" id="openLog">＋ 新增</button></div>
+      <div id="logSummary" class="stats-row"></div><div id="logList"></div>
+    </section>
+    <section class="view" data-view="stats"><div class="section-title"><h2>英雄能力值</h2></div><article class="card"><div id="abilities" class="abilities"></div></article><div class="section-title"><h2>本月登山任務</h2></div><div id="mountainDetail"></div></section>
+    <section class="view" data-view="settings">
+      <div class="section-title"><h2>設定與資料</h2></div>
+      <article class="card form-grid"><label>計畫開始日期<input type="date" id="startDate"></label><button class="primary" id="saveSettings">儲存設定</button></article>
+      <article class="card"><h3>離線與隱私</h3><p>紀錄只保存在這台裝置。首次載入後可離線使用。</p><div class="button-grid"><button id="exportBtn">匯出備份</button><label class="button-like">匯入備份<input type="file" id="importFile" accept="application/json" hidden></label></div></article>
+      <button class="danger" id="resetBtn">清除所有資料</button>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <button class="active" data-target="today"><span>⌂</span>今日</button><button data-target="plan"><span>▦</span>課表</button><button data-target="log"><span>＋</span>紀錄</button><button data-target="stats"><span>◆</span>能力</button><button data-target="settings"><span>⚙</span>設定</button>
+  </nav>
+  <dialog id="logDialog"><form method="dialog" id="logForm"><div class="dialog-head"><h2>新增訓練紀錄</h2><button value="cancel" class="icon-btn" aria-label="關閉">×</button></div><div class="form-grid"><label>日期<input required type="date" name="date"></label><label>類型<select name="type"><option>重量</option><option>跑步</option><option>自行車</option><option>游泳</option><option>登山</option><option>其他</option></select></label><label>時間（分鐘）<input required min="1" inputmode="numeric" type="number" name="minutes"></label><label>距離（公里，可空白）<input min="0" step="0.1" inputmode="decimal" type="number" name="distance"></label><label>RPE 自覺強度：<output id="rpeOut">5</output><input type="range" min="1" max="10" value="5" name="rpe"></label><label>備註<textarea name="note" rows="3" placeholder="重量、組數、路線或感受"></textarea></label><button class="primary" value="default">儲存紀錄</button></div></form></dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
