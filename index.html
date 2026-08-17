@@ -1,51 +1,113 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg">
-  <link rel="apple-touch-icon" href="icons/icon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <title>英雄訓練追蹤器</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061423">
+<link rel="manifest" href="manifest.json">
+<title>英雄訓練追蹤器</title>
+<style>
+:root{--bg:#061423;--card:#0c2945;--card2:#102f4e;--line:#205277;--text:#f6fbff;--muted:#9fb8ce;--cyan:#21c8f6;--blue:#3387ff;--red:#ff4f5f;--orange:#ff8a2d;--green:#20d2a8;--purple:#8b5cf6;--yellow:#ffd54a}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden;background:linear-gradient(#04111d,#071b2e 45%,#061423);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}body{min-height:100dvh}
+button,input,select{font:inherit}.app{width:100%;max-width:520px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(90px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 2px 10px}.brand{display:flex;gap:9px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#22c7f3,#4e69ff);display:grid;place-items:center;font-size:23px}.title{font-size:21px;font-weight:900}.sub,.muted{color:var(--muted);font-size:12px}.streak{border:1px solid #287bb5;border-radius:17px;padding:7px 9px;background:#0a2036;text-align:center;font-size:12px}.streak b{display:block;font-size:15px}
+.page{display:none}.page.active{display:block}.card{background:linear-gradient(180deg,#0d2b49,#09233c);border:1px solid var(--line);border-radius:19px;padding:14px;margin:10px 0;box-shadow:0 10px 26px #0003}
+.phase{background:linear-gradient(135deg,#153e66,#102d4c)}.pill{display:inline-block;border:1px solid var(--cyan);border-radius:999px;padding:4px 9px;color:var(--yellow);font-size:12px;font-weight:800}.phase h2{font-size:27px;margin:8px 0 2px}.progress{height:9px;background:#173c5a;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#22c7f3,#49d9f5);border-radius:99px}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.sec h2,.sec h3{margin:0}.sec h2{font-size:22px}.sec h3{font-size:19px}
+.workout{display:grid;grid-template-columns:70px 1fr 74px;gap:9px;align-items:center;padding:9px;border-radius:15px;margin:8px 0;border:1px solid #31506b;background:#10263b}.iconbox{height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px}.workout h4{margin:0 0 2px;font-size:16px}.workout p{margin:0;color:var(--muted);font-size:11px;line-height:1.35}.action{border:0;border-radius:12px;min-height:42px;color:#fff;font-weight:900}.red .iconbox,.red .action{background:linear-gradient(135deg,#ff4f5f,#ff795d)}.orange .iconbox,.orange .action{background:linear-gradient(135deg,#ff8a2d,#ffb047)}.green .iconbox,.green .action{background:linear-gradient(135deg,#20d2a8,#18aebe)}.purple .iconbox,.purple .action{background:linear-gradient(135deg,#8b5cf6,#6b3df1)}.blue .iconbox,.blue .action{background:linear-gradient(135deg,#2586ef,#25b7ef)}
+.abilities,.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.ability{text-align:center;background:#0b2945;border-radius:14px;padding:8px 2px}.ring{width:48px;height:48px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#1c4261 0)}.ring:after{content:attr(data-i);width:37px;height:37px;border-radius:50%;background:#0b223a;display:grid;place-items:center;font-size:18px}.ability b{display:block;font-size:15px;margin-top:4px}.ability small{font-size:10px;color:var(--muted)}
+.quick button{border:0;border-radius:13px;min-height:66px;color:#fff;font-weight:800;padding:7px 2px}.quick i{font-style:normal;font-size:23px;display:block}.q1{background:#c8374c}.q2{background:#e67229}.q3{background:#187bd5}.q4{background:#10a7c4}.q5{background:#159a70}
+.month-card{padding:13px;border-radius:16px;background:#0b2945;border:1px solid #235274;margin:8px 0}.month-card.current{border-color:#25c9ff;box-shadow:0 0 0 1px #25c9ff55}.month-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.month-card h3{margin:0;font-size:17px}.month-card p{font-size:12px;color:var(--muted);margin:5px 0}.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:10px;background:#153a5c;border-radius:99px;padding:4px 7px}
+.log{padding:11px 0;border-bottom:1px solid #1e496a}.log:last-child{border:0}.logtop{display:flex;justify-content:space-between;gap:8px}.log b{font-size:14px}.log p{margin:4px 0;color:#d9e8f4;font-size:13px}.statsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#0b2945;border-radius:14px;padding:12px}.stat strong{font-size:22px;display:block}.filter{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filter select,.field input,.field select{width:100%;background:#0b2945;color:#fff;border:1px solid #2a587a;border-radius:12px;padding:11px;min-height:44px}
+.hike{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #1d4969}.hike:last-child{border:0}.hikeicon{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#25d2a7,#1b86bd);display:grid;place-items:center;font-size:24px}.hike h4{margin:0;font-size:15px}.hike p{margin:3px 0 0;font-size:11px;color:var(--muted)}.check{width:35px;height:35px;border-radius:50%;border:2px solid #6e91ad;background:transparent;color:#fff;font-weight:bold}.check.done{background:#20d2a8;border-color:#20d2a8}
+.settings .field{margin:11px 0}.field label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.wide{width:100%;border:0;border-radius:13px;min-height:46px;background:linear-gradient(90deg,#20bde9,#6f61f4);color:#fff;font-weight:900}.secondary{background:#153b5d}.danger{background:#55283a}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#04111df5;border-top:1px solid #21547b;padding-bottom:env(safe-area-inset-bottom);z-index:20}.nav{width:100%;max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}.nav button{border:0;background:transparent;color:#8ca9c1;min-height:67px;padding:7px 2px;font-size:11px}.nav button.active{background:#0a2945;color:#24c9ff}.nav i{display:block;font-style:normal;font-size:21px;margin-bottom:2px}
+.modal{position:fixed;inset:0;background:#020913d9;display:none;align-items:flex-end;z-index:40}.modal.open{display:flex}.sheet{width:100%;max-width:520px;margin:auto;background:#09223a;border:1px solid #23567e;border-radius:22px 22px 0 0;padding:15px 13px calc(15px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field.full{grid-column:1/-1}
+.empty{text-align:center;color:var(--muted);padding:24px 8px}
+@media(max-width:390px){.app{padding-left:9px;padding-right:9px}.title{font-size:18px}.logo{width:38px;height:38px}.workout{grid-template-columns:62px 1fr 66px}.iconbox{height:58px;font-size:30px}.workout p{font-size:10px}.action{font-size:12px}.abilities,.quick{gap:4px}.ring{width:44px;height:44px}.ring:after{width:34px;height:34px}.quick button{font-size:10px}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div><p class="eyebrow" id="todayLabel"></p><h1>英雄訓練追蹤器</h1></div>
-    <button class="icon-btn" id="installBtn" hidden aria-label="安裝 App">＋</button>
-  </header>
-  <main id="app">
-    <section class="view active" data-view="today">
-      <article class="hero-card">
-        <div class="phase-icon" id="phaseIcon">🛡️</div>
-        <div><span class="pill" id="monthPill">第 1 月</span><h2 id="phaseName">美國隊長基礎期</h2><p id="phaseGoal"></p></div>
-        <div class="progress"><i id="yearProgress"></i></div><small id="progressText"></small>
-      </article>
-      <div class="section-title"><h2>今日任務</h2><button class="text-btn" id="completeAll">全部完成</button></div>
-      <div id="todayTasks" class="task-list"></div>
-      <article class="card mountain-mini" id="mountainCard"></article>
-    </section>
-    <section class="view" data-view="plan"><div class="section-title"><h2>12 個月訓練</h2></div><div id="phaseTabs" class="chips"></div><div id="planList"></div></section>
-    <section class="view" data-view="log">
-      <div class="section-title"><h2>訓練紀錄</h2><button class="primary small" id="openLog">＋ 新增</button></div>
-      <div id="logSummary" class="stats-row"></div><div id="logList"></div>
-    </section>
-    <section class="view" data-view="stats"><div class="section-title"><h2>英雄能力值</h2></div><article class="card"><div id="abilities" class="abilities"></div></article><div class="section-title"><h2>本月登山任務</h2></div><div id="mountainDetail"></div></section>
-    <section class="view" data-view="settings">
-      <div class="section-title"><h2>設定與資料</h2></div>
-      <article class="card form-grid"><label>計畫開始日期<input type="date" id="startDate"></label><button class="primary" id="saveSettings">儲存設定</button></article>
-      <article class="card"><h3>離線與隱私</h3><p>紀錄只保存在這台裝置。首次載入後可離線使用。</p><div class="button-grid"><button id="exportBtn">匯出備份</button><label class="button-like">匯入備份<input type="file" id="importFile" accept="application/json" hidden></label></div></article>
-      <button class="danger" id="resetBtn">清除所有資料</button>
-    </section>
-  </main>
-  <nav class="bottom-nav" aria-label="主要導覽">
-    <button class="active" data-target="today"><span>⌂</span>今日</button><button data-target="plan"><span>▦</span>課表</button><button data-target="log"><span>＋</span>紀錄</button><button data-target="stats"><span>◆</span>能力</button><button data-target="settings"><span>⚙</span>設定</button>
-  </nav>
-  <dialog id="logDialog"><form method="dialog" id="logForm"><div class="dialog-head"><h2>新增訓練紀錄</h2><button value="cancel" class="icon-btn" aria-label="關閉">×</button></div><div class="form-grid"><label>日期<input required type="date" name="date"></label><label>類型<select name="type"><option>重量</option><option>跑步</option><option>自行車</option><option>游泳</option><option>登山</option><option>其他</option></select></label><label>時間（分鐘）<input required min="1" inputmode="numeric" type="number" name="minutes"></label><label>距離（公里，可空白）<input min="0" step="0.1" inputmode="decimal" type="number" name="distance"></label><label>RPE 自覺強度：<output id="rpeOut">5</output><input type="range" min="1" max="10" value="5" name="rpe"></label><label>備註<textarea name="note" rows="3" placeholder="重量、組數、路線或感受"></textarea></label><button class="primary" value="default">儲存紀錄</button></div></form></dialog>
-  <div id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">⛰️</div><div><div class="title">英雄訓練追蹤器</div><div class="sub">更強的自己，由今天開始</div></div></div><div class="streak">🔥 連續打卡<b id="streak">0 天</b></div></header>
+
+<main id="home" class="page active">
+<section class="card phase"><span class="pill">第 <b id="mno">1</b> 月</span><h2 id="pname">基礎建立期</h2><div class="sub" id="pdesc">建立規律運動習慣</div><div style="display:flex;gap:9px;align-items:center;margin-top:13px"><div class="progress" style="flex:1"><span id="pbar"></span></div><b id="ppct">0%</b></div></section>
+<section class="card"><div class="sec"><h3>☀️ 今日任務</h3><span class="sub" id="date"></span></div><div id="todayWorkouts"></div></section>
+<section class="card"><div class="sec"><h3>📊 英雄能力值</h3><span class="sub">總評分 <b id="score">10</b>/100</span></div><div class="abilities" id="abilities"></div></section>
+<section class="card"><div class="sec"><h3>➕ 快速紀錄</h3></div><div class="quick"><button class="q1" onclick="openLog('重量訓練')"><i>🏋️</i>重訓</button><button class="q2" onclick="openLog('跑步')"><i>🏃</i>跑步</button><button class="q3" onclick="openLog('自行車')"><i>🚴</i>自行車</button><button class="q4" onclick="openLog('游泳')"><i>🏊</i>游泳</button><button class="q5" onclick="openLog('登山')"><i>⛰️</i>登山</button></div></section>
+<section class="card"><div class="sec"><h3>🚩 本月登山任務</h3><b id="hikeProgress">0/1</b></div><div class="progress"><span id="hikeBar" style="width:0;background:linear-gradient(90deg,#8b5cf6,#20d2a8)"></span></div><p class="sub" id="hikeMission"></p></section>
+</main>
+
+<main id="plan" class="page"><section class="card"><div class="sec"><h2>🗓️ 12 個月</h2><span class="sub">英雄養成路線</span></div><div id="months"></div></section></main>
+
+<main id="records" class="page">
+<section class="card"><div class="sec"><h2>📊 訓練紀錄</h2><button class="action blue" style="width:76px" onclick="openLog()">＋新增</button></div><div class="statsgrid" id="summary"></div></section>
+<section class="card"><div class="filter"><select id="typeFilter" onchange="renderRecords()"><option value="">全部類型</option><option>重量訓練</option><option>跑步</option><option>自行車</option><option>游泳</option><option>登山</option><option>伸展恢復</option></select><select id="periodFilter" onchange="renderRecords()"><option value="all">全部期間</option><option value="month">本月</option><option value="week">近 7 天</option></select></div><div id="logs"></div></section>
+</main>
+
+<main id="hiking" class="page"><section class="card"><div class="sec"><h2>⛰️ 登山任務</h2><span class="sub" id="hikeTotal"></span></div><div id="hikes"></div></section><section class="card"><button class="wide" onclick="openLog('登山')">＋ 記錄一次登山</button></section></main>
+
+<main id="settings" class="page settings">
+<section class="card"><div class="sec"><h2>⚙️ 設定</h2></div><div class="field"><label>12 個月計畫開始日期</label><input type="date" id="startDate"></div><button class="wide" onclick="saveSettings()">儲存設定</button></section>
+<section class="card"><h3>資料管理</h3><p class="sub">紀錄只保存在這台裝置的瀏覽器中。更新網站前可先匯出備份。</p><button class="wide secondary" onclick="exportData()">匯出 JSON 備份</button><label class="wide secondary" style="display:grid;place-items:center;margin-top:9px;cursor:pointer">匯入備份<input type="file" accept=".json" onchange="importData(this)" hidden></label><button class="wide danger" style="margin-top:9px" onclick="resetData()">清除全部資料</button></section>
+<section class="card"><h3>📱 Samsung A56 顯示</h3><p class="sub">本版採手機直式優先、100% 響應式寬度、safe-area 與固定底部導覽；不使用 100vw，避免左右溢出。</p></section>
+</main>
+</div>
+
+<nav class="bottom"><div class="nav"><button class="active" data-page="home" onclick="go('home',this)"><i>🏠</i>首頁</button><button data-page="plan" onclick="go('plan',this)"><i>🗓️</i>12 個月</button><button data-page="records" onclick="go('records',this)"><i>📊</i>紀錄</button><button data-page="hiking" onclick="go('hiking',this)"><i>⛰️</i>登山</button><button data-page="settings" onclick="go('settings',this)"><i>⚙️</i>設定</button></div></nav>
+
+<div class="modal" id="modal"><div class="sheet"><h3>新增訓練紀錄</h3><div class="form">
+<div class="field"><label>日期</label><input type="date" id="ldate"></div><div class="field"><label>類型</label><select id="ltype"><option>重量訓練</option><option>跑步</option><option>自行車</option><option>游泳</option><option>登山</option><option>伸展恢復</option></select></div>
+<div class="field full"><label>訓練內容</label><input id="lcontent" placeholder="例：深蹲 40kg 4×10"></div><div class="field"><label>時間（分鐘）</label><input type="number" id="lminutes" min="0"></div><div class="field"><label>距離（km）</label><input type="number" id="lkm" min="0" step=".1"></div><div class="field"><label>RPE 1–10</label><input type="number" id="lrpe" min="1" max="10"></div><div class="field"><label>爬升（m）</label><input type="number" id="lelev" min="0"></div>
+</div><button class="wide" onclick="addLog()">儲存</button><button class="wide secondary" style="margin-top:8px" onclick="closeLog()">取消</button></div></div>
+
+<script>
+const KEY='heroTrainingCompleteV1';
+const phases=[['基礎建立期','建立規律、力量與 Zone 2 心肺'],['敏捷爆發期','加入間歇、跳躍與身體控制'],['力量增肌期','提高力量，同時維持心肺'],['整合高峰期','力量、耐力與登山能力整合']];
+const missions=['近郊 2–3 小時健行，爬升 300m+','小百岳 3–4 小時','小百岳進階，爬升 500m+','跨縣市郊山 4–5 小時','長距離健行約 5 小時','較陡爬升的小百岳','6 小時耐力登山','階梯／陡坡型山岳','6–8 小時長程山行','高海拔適應性健行','玉山前長時間＋高爬升模擬','依體能、天候與申請狀況評估玉山主峰'];
+const weeklyBase=[
+ [{i:'🤸',t:'伸展恢復',d:'全身活動度 20–30 分鐘',c:'purple',type:'伸展恢復'}],
+ [{i:'🏋️',t:'全身力量 A',d:'深蹲・臥推・划船・核心',c:'red',type:'重量訓練'}],
+ [{i:'🏃',t:'Zone 2 跑步',d:'30–45 分鐘輕鬆有氧',c:'orange',type:'跑步'}],
+ [{i:'🧘',t:'恢復／活動度',d:'伸展、滾筒與輕鬆步行',c:'green',type:'伸展恢復'}],
+ [{i:'🏋️',t:'全身力量 B',d:'硬舉・肩推・下拉・弓箭步',c:'red',type:'重量訓練'}],
+ [{i:'🏊',t:'游泳／恢復',d:'30–45 分鐘低至中強度',c:'blue',type:'游泳'}],
+ [{i:'🚴',t:'耐力日',d:'自行車 60–120 分鐘；每月一週改登山',c:'blue',type:'自行車'}]
+];
+function fresh(){return{logs:[],checks:{},hikeChecks:{},startDate:new Date().toISOString().slice(0,10)}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function tkey(){return new Date().toISOString().slice(0,10)}
+function monthNo(){let d=load(),s=new Date((d.startDate||tkey())+'T00:00:00'),n=new Date();return Math.min(12,Math.max(1,(n.getFullYear()-s.getFullYear())*12+n.getMonth()-s.getMonth()+1))}
+function phaseIndex(m){return Math.min(3,Math.floor((m-1)/3))}
+function workoutForToday(){let arr=JSON.parse(JSON.stringify(weeklyBase[new Date().getDay()])),m=monthNo();if(m>=4&&new Date().getDay()==2)arr=[{i:'⚡',t:'間歇跑',d:'400m × 4–6，組間充分恢復',c:'orange',type:'跑步'}];if(m>=7&&new Date().getDay()==5)arr=[{i:'🏋️',t:'力量 C',d:'腿推・啞鈴臥推・划船・單腳訓練',c:'red',type:'重量訓練'}];if(m>=10&&new Date().getDay()==2)arr=[{i:'⛰️',t:'爬坡耐力',d:'階梯／坡道 30–45 分鐘',c:'green',type:'跑步'}];return arr}
+function calc(){let a={strength:10,cardio:10,power:10,endurance:10,mountain:10};load().logs.forEach(l=>{let min=+l.minutes||0,km=+l.km||0,r=+l.rpe||0,e=+l.elev||0;if(l.type==='重量訓練')a.strength+=Math.min(5,min/20);if(['跑步','自行車','游泳'].includes(l.type))a.cardio+=Math.min(4,min/25);if(l.type==='跑步'&&r>=8)a.power+=3;if(['跑步','自行車','登山'].includes(l.type))a.endurance+=Math.min(4,min/45+km/8);if(l.type==='登山')a.mountain+=Math.min(8,min/60+e/500)});Object.keys(a).forEach(k=>a[k]=Math.min(100,Math.round(a[k])));return a}
+function renderHome(){let d=load(),m=monthNo(),pi=phaseIndex(m),days=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate(),pct=Math.round(new Date().getDate()/days*100);mno.textContent=m;pname.textContent=phases[pi][0];pdesc.textContent=phases[pi][1];ppct.textContent=pct+'%';pbar.style.width=pct+'%';date.textContent=new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',weekday:'short'}).format(new Date());
+ todayWorkouts.innerHTML=workoutForToday().map((w,i)=>{let k=tkey()+'_'+i,done=d.checks[k];return `<div class="workout ${w.c}"><div class="iconbox">${w.i}</div><div><h4>${w.t}</h4><p>${w.d}</p></div><button class="action" onclick="toggleTask('${k}')">${done?'完成 ✓':'開始'}</button></div>`}).join('');
+ let a=calc(),meta=[['strength','🏋️','力量','#ff4f5f'],['cardio','❤️','心肺','#ff8a2d'],['power','⚡','爆發','#ffd54a'],['endurance','🏃','耐力','#8b5cf6'],['mountain','⛰️','登山','#20d2a8']];abilities.innerHTML=meta.map(x=>`<div class="ability"><div class="ring" style="--c:${x[3]};--v:${a[x[0]]}" data-i="${x[1]}"></div><b>${a[x[0]]}</b><small>${x[2]}</small></div>`).join('');score.textContent=Math.round(Object.values(a).reduce((x,y)=>x+y,0)/5);
+ let hikes=d.logs.filter(x=>x.type==='登山'&&x.date.slice(0,7)===tkey().slice(0,7)).length;hikeProgress.textContent=Math.min(1,hikes)+'/1';hikeBar.style.width=(hikes?100:0)+'%';hikeMission.textContent='第 '+m+' 月：'+missions[m-1];
+ let dates=[...new Set(d.logs.map(x=>x.date))].sort().reverse(),s=0,cur=new Date();for(let i=0;i<365;i++){let k=cur.toISOString().slice(0,10);if(dates.includes(k)){s++;cur.setDate(cur.getDate()-1)}else if(i===0){cur.setDate(cur.getDate()-1)}else break}streak.textContent=s+' 天'
+}
+function toggleTask(k){let d=load();d.checks[k]=!d.checks[k];save(d);renderHome()}
+function renderPlan(){let m=monthNo();months.innerHTML=Array.from({length:12},(_,i)=>{let n=i+1,p=phaseIndex(n),done=Object.values(load().checks).filter(Boolean).length;return `<div class="month-card ${n===m?'current':''}"><div class="month-top"><h3>第 ${n} 月｜${phases[p][0]}</h3>${n===m?'<span class="pill">目前</span>':''}</div><p>${n<=3?'建立基本動作品質與規律':n<=6?'爆發、敏捷與間歇能力':n<=9?'力量與肌肉，同時維持心肺':'高峰體能與長時間活動能力'}</p><div class="chips"><span class="chip">🏋️ 力量</span><span class="chip">❤️ 心肺</span><span class="chip">⛰️ ${missions[n-1]}</span></div></div>`}).join('')}
+function filteredLogs(){let arr=load().logs.slice(),t=typeFilter.value,p=periodFilter.value;if(t)arr=arr.filter(x=>x.type===t);let now=new Date();if(p==='month')arr=arr.filter(x=>x.date.slice(0,7)===tkey().slice(0,7));if(p==='week'){let cut=new Date();cut.setDate(cut.getDate()-6);arr=arr.filter(x=>new Date(x.date+'T00:00:00')>=cut)}return arr}
+function renderRecords(){let all=load().logs,totalMin=all.reduce((s,x)=>s+(+x.minutes||0),0),totalKm=all.reduce((s,x)=>s+(+x.km||0),0),hikes=all.filter(x=>x.type==='登山').length;summary.innerHTML=`<div class="stat"><span class="sub">總訓練</span><strong>${all.length}</strong><span class="sub">次</span></div><div class="stat"><span class="sub">總時間</span><strong>${Math.round(totalMin/60*10)/10}</strong><span class="sub">小時</span></div><div class="stat"><span class="sub">總距離</span><strong>${Math.round(totalKm*10)/10}</strong><span class="sub">km</span></div><div class="stat"><span class="sub">登山</span><strong>${hikes}</strong><span class="sub">次</span></div>`;let a=filteredLogs();logs.innerHTML=a.length?a.map((l,idx)=>`<div class="log"><div class="logtop"><b>${iconFor(l.type)} ${l.date}｜${l.type}</b><button style="border:0;background:transparent;color:#ff8fa0" onclick="deleteLog('${l.id}')">刪除</button></div><p>${esc(l.content)}</p><span class="sub">${l.minutes?l.minutes+' 分 ':''}${l.km?l.km+' km ':''}${l.elev?l.elev+'m 爬升 ':''}${l.rpe?'RPE '+l.rpe:''}</span></div>`).join(''):'<div class="empty">目前沒有符合的訓練紀錄</div>'}
+function iconFor(t){return {'重量訓練':'🏋️','跑步':'🏃','自行車':'🚴','游泳':'🏊','登山':'⛰️','伸展恢復':'🤸'}[t]||'⭐'}
+function renderHikes(){let d=load(),done=Object.values(d.hikeChecks||{}).filter(Boolean).length;hikeTotal.textContent=done+'/12 完成';hikes.innerHTML=missions.map((x,i)=>{let k='m'+(i+1),ok=d.hikeChecks&&d.hikeChecks[k];return `<div class="hike"><div class="hikeicon">⛰️</div><div><h4>第 ${i+1} 月任務</h4><p>${x}</p></div><button class="check ${ok?'done':''}" onclick="toggleHike('${k}')">${ok?'✓':''}</button></div>`}).join('')}
+function toggleHike(k){let d=load();d.hikeChecks=d.hikeChecks||{};d.hikeChecks[k]=!d.hikeChecks[k];save(d);renderHikes()}
+function renderSettings(){startDate.value=load().startDate||tkey()}
+function saveSettings(){let d=load();d.startDate=startDate.value||tkey();save(d);renderAll();alert('設定已儲存')}
+function openLog(type){modal.classList.add('open');ldate.value=tkey();if(type)ltype.value=type}
+function closeLog(){modal.classList.remove('open')}
+function addLog(){if(!lcontent.value.trim()){alert('請輸入訓練內容');return}let d=load();d.logs.unshift({id:Date.now().toString(),date:ldate.value||tkey(),type:ltype.value,content:lcontent.value.trim(),minutes:lminutes.value,km:lkm.value,rpe:lrpe.value,elev:lelev.value});save(d);lcontent.value=lminutes.value=lkm.value=lrpe.value=lelev.value='';closeLog();renderAll()}
+function deleteLog(id){if(!confirm('刪除這筆紀錄？'))return;let d=load();d.logs=d.logs.filter(x=>x.id!==id);save(d);renderAll()}
+function exportData(){let blob=new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hero-training-backup.json';a.click()}
+function importData(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);save(d);renderAll();alert('備份已匯入')}catch(e){alert('備份檔格式錯誤')}};r.readAsText(f)}
+function resetData(){if(confirm('確定清除全部訓練資料？')){localStorage.removeItem(KEY);renderAll()}}
+function go(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='records')renderRecords();if(id==='hiking')renderHikes();if(id==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'})}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){renderHome();renderPlan();renderRecords();renderHikes();renderSettings()}
+renderAll();if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script>
+</body></html>
